@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ProjectTracker.ApiService/ProjectTracker.ApiService.csproj" />
+  <Project Path="ProjectTracker.AppHost/ProjectTracker.AppHost.csproj" />
+  <Project Path="ProjectTracker.ServiceDefaults/ProjectTracker.ServiceDefaults.csproj" />
+  <Project Path="ProjectTracker.Tests/ProjectTracker.Tests.csproj" />
+  <Project Path="ProjectTracker.Web/ProjectTracker.Web.csproj" />
+</Solution>
