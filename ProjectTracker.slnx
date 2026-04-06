@@ -1,7 +1,8 @@
 <Solution>
-  <Project Path="ProjectTracker.ApiService/ProjectTracker.ApiService.csproj" />
   <Project Path="ProjectTracker.AppHost/ProjectTracker.AppHost.csproj" />
+  <Project Path="ProjectTracker.Data/ProjectTracker.Data.csproj" Id="f72eb0a7-b6da-433d-8902-3311a68bc226" />
   <Project Path="ProjectTracker.ServiceDefaults/ProjectTracker.ServiceDefaults.csproj" />
   <Project Path="ProjectTracker.Tests/ProjectTracker.Tests.csproj" />
+  <Project Path="ProjectTracker.Web.MigrationService/ProjectTracker.Web.MigrationService.csproj" />
   <Project Path="ProjectTracker.Web/ProjectTracker.Web.csproj" />
 </Solution>

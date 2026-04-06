@@ -1,0 +1,44 @@
+﻿@page "/projects"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using ProjectTracker.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<ProjectTracker.Data.ProjectTrackerWebContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="projects/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Project">
+    <PropertyColumn Property="project => project.Title" />
+    <PropertyColumn Property="project => project.Description" />
+    <PropertyColumn Property="project => project.Category" />
+    <PropertyColumn Property="project => project.Status" />
+    <PropertyColumn Property="project => project.Priority" />
+    <PropertyColumn Property="project => project.CreatedDate" />
+    <PropertyColumn Property="project => project.UpdatedDate" />
+    <PropertyColumn Property="project => project.Notes" />
+    <PropertyColumn Property="project => project.Effort" />
+    <PropertyColumn Property="project => project.EstimatedCost" />
+
+    <TemplateColumn Context="project">
+        <a href="@($"projects/edit?id={project.Id}")">Edit</a> |
+        <a href="@($"projects/details?id={project.Id}")">Details</a> |
+        <a href="@($"projects/delete?id={project.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private ProjectTrackerWebContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}

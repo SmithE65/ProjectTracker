@@ -1,0 +1,134 @@
+﻿@page "/projects/edit"
+@using Microsoft.EntityFrameworkCore
+@using ProjectTracker.Data
+@inject IDbContextFactory<ProjectTracker.Data.ProjectTrackerWebContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>Project</h2>
+<hr />
+@if (Project is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Project" OnValidSubmit="UpdateProject" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="Project.Id" value="@Project.Id" />
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title:</label>
+                    <InputText id="title" @bind-Value="Project.Title" class="form-control" />
+                    <ValidationMessage For="() => Project.Title" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description:</label>
+                    <InputText id="description" @bind-Value="Project.Description" class="form-control" />
+                    <ValidationMessage For="() => Project.Description" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category:</label>
+                    <InputText id="category" @bind-Value="Project.Category" class="form-control" />
+                    <ValidationMessage For="() => Project.Category" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="status" class="form-label">Status:</label>
+                    <InputText id="status" @bind-Value="Project.Status" class="form-control" />
+                    <ValidationMessage For="() => Project.Status" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="priority" class="form-label">Priority:</label>
+                    <InputNumber id="priority" @bind-Value="Project.Priority" class="form-control" />
+                    <ValidationMessage For="() => Project.Priority" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="createddate" class="form-label">CreatedDate:</label>
+                    <InputDate id="createddate" @bind-Value="Project.CreatedDate" class="form-control" />
+                    <ValidationMessage For="() => Project.CreatedDate" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="updateddate" class="form-label">UpdatedDate:</label>
+                    <InputNumber id="updateddate" @bind-Value="Project.UpdatedDate" class="form-control" />
+                    <ValidationMessage For="() => Project.UpdatedDate" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="notes" class="form-label">Notes:</label>
+                    <InputText id="notes" @bind-Value="Project.Notes" class="form-control" />
+                    <ValidationMessage For="() => Project.Notes" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="effort" class="form-label">Effort:</label>
+                    <InputNumber id="effort" @bind-Value="Project.Effort" class="form-control" />
+                    <ValidationMessage For="() => Project.Effort" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="estimatedcost" class="form-label">EstimatedCost:</label>
+                    <InputNumber id="estimatedcost" @bind-Value="Project.EstimatedCost" class="form-control" />
+                    <ValidationMessage For="() => Project.EstimatedCost" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/projects">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private Project? Project { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Project ??= await context.Project.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (Project is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateProject()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(Project!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!ProjectExists(Project!.Id))
+            {
+                NavigationManager.NotFound();
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/projects");
+    }
+
+    private bool ProjectExists(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Project.Any(e => e.Id == id);
+    }
+}
