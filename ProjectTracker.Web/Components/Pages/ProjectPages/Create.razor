@@ -16,8 +16,9 @@
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert"/>
             <div class="mb-3">
+                <span class="text-danger">*</span>
                 <label for="title" class="form-label">Title:</label> 
-                <InputText id="title" @bind-Value="Project.Title" class="form-control" /> 
+                <InputText id="title" @bind-Value="Project.Title" class="form-control" aria-required="true"/> 
                 <ValidationMessage For="() => Project.Title" class="text-danger" /> 
             </div>        
             <div class="mb-3">
@@ -26,44 +27,64 @@
                 <ValidationMessage For="() => Project.Description" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="category" class="form-label">Category:</label> 
-                <InputText id="category" @bind-Value="Project.Category" class="form-control" /> 
-                <ValidationMessage For="() => Project.Category" class="text-danger" /> 
+                <label for="categoryid" class="form-label">CategoryId:</label> 
+                <InputNumber id="categoryid" @bind-Value="Project.CategoryId" class="form-control" /> 
+                <ValidationMessage For="() => Project.CategoryId" class="text-danger" /> 
             </div>        
-            <div class="mb-3">
+@*             <div class="mb-3">
                 <label for="status" class="form-label">Status:</label> 
                 <InputText id="status" @bind-Value="Project.Status" class="form-control" /> 
                 <ValidationMessage For="() => Project.Status" class="text-danger" /> 
-            </div>        
+            </div>    *@     
             <div class="mb-3">
                 <label for="priority" class="form-label">Priority:</label> 
                 <InputNumber id="priority" @bind-Value="Project.Priority" class="form-control" /> 
                 <ValidationMessage For="() => Project.Priority" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="createddate" class="form-label">CreatedDate:</label> 
-                <InputDate id="createddate" @bind-Value="Project.CreatedDate" class="form-control" /> 
-                <ValidationMessage For="() => Project.CreatedDate" class="text-danger" /> 
+                <label for="originationdate" class="form-label">OriginationDate:</label> 
+                <InputDate id="originationdate" @bind-Value="Project.OriginationDate" class="form-control" /> 
+                <ValidationMessage For="() => Project.OriginationDate" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="updateddate" class="form-label">UpdatedDate:</label> 
-                <InputNumber id="updateddate" @bind-Value="Project.UpdatedDate" class="form-control" /> 
-                <ValidationMessage For="() => Project.UpdatedDate" class="text-danger" /> 
+                <label for="createdatutc" class="form-label">CreatedAtUtc:</label> 
+                <InputDate id="createdatutc" @bind-Value="Project.CreatedAtUtc" class="form-control" /> 
+                <ValidationMessage For="() => Project.CreatedAtUtc" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="updatedatutc" class="form-label">UpdatedAtUtc:</label> 
+                <InputDate id="updatedatutc" @bind-Value="Project.UpdatedAtUtc" class="form-control" /> 
+                <ValidationMessage For="() => Project.UpdatedAtUtc" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="nextactionsummary" class="form-label">NextActionSummary:</label> 
+                <InputText id="nextactionsummary" @bind-Value="Project.NextActionSummary" class="form-control" /> 
+                <ValidationMessage For="() => Project.NextActionSummary" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="blockedreason" class="form-label">BlockedReason:</label> 
+                <InputText id="blockedreason" @bind-Value="Project.BlockedReason" class="form-control" /> 
+                <ValidationMessage For="() => Project.BlockedReason" class="text-danger" /> 
             </div>        
             <div class="mb-3">
                 <label for="notes" class="form-label">Notes:</label> 
                 <InputText id="notes" @bind-Value="Project.Notes" class="form-control" /> 
                 <ValidationMessage For="() => Project.Notes" class="text-danger" /> 
             </div>        
-            <div class="mb-3">
+@*             <div class="mb-3">
                 <label for="effort" class="form-label">Effort:</label> 
-                <InputNumber id="effort" @bind-Value="Project.Effort" class="form-control" /> 
+                <InputText id="effort" @bind-Value="Project.Effort" class="form-control" /> 
                 <ValidationMessage For="() => Project.Effort" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="estimatedcost" class="form-label">EstimatedCost:</label> 
-                <InputNumber id="estimatedcost" @bind-Value="Project.EstimatedCost" class="form-control" /> 
-                <ValidationMessage For="() => Project.EstimatedCost" class="text-danger" /> 
+                <label for="costlevel" class="form-label">CostLevel:</label> 
+                <InputText id="costlevel" @bind-Value="Project.CostLevel" class="form-control" /> 
+                <ValidationMessage For="() => Project.CostLevel" class="text-danger" /> 
+            </div>  *@       
+            <div class="mb-3">
+                <label for="isarchived" class="form-label">IsArchived:</label> 
+                <InputCheckbox id="isarchived" @bind-Value="Project.IsArchived" class="form-check-input" /> 
+                <ValidationMessage For="() => Project.IsArchived" class="text-danger" /> 
             </div>        
             <button type="submit" class="btn btn-primary">Create</button>
         </EditForm>
@@ -84,7 +105,7 @@
     private async Task AddProject()
     {
         using var context = DbFactory.CreateDbContext();
-        context.Project.Add(Project);
+        context.Projects.Add(Project);
         await context.SaveChangesAsync();
         NavigationManager.NavigateTo("/projects");
     }

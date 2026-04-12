@@ -21,22 +21,30 @@
             <dd class="col-sm-10">@project.Title</dd>
             <dt class="col-sm-2">Description</dt>
             <dd class="col-sm-10">@project.Description</dd>
-            <dt class="col-sm-2">Category</dt>
-            <dd class="col-sm-10">@project.Category</dd>
+            <dt class="col-sm-2">CategoryId</dt>
+            <dd class="col-sm-10">@project.CategoryId</dd>
             <dt class="col-sm-2">Status</dt>
             <dd class="col-sm-10">@project.Status</dd>
             <dt class="col-sm-2">Priority</dt>
             <dd class="col-sm-10">@project.Priority</dd>
-            <dt class="col-sm-2">CreatedDate</dt>
-            <dd class="col-sm-10">@project.CreatedDate</dd>
-            <dt class="col-sm-2">UpdatedDate</dt>
-            <dd class="col-sm-10">@project.UpdatedDate</dd>
+            <dt class="col-sm-2">OriginationDate</dt>
+            <dd class="col-sm-10">@project.OriginationDate</dd>
+            <dt class="col-sm-2">CreatedAtUtc</dt>
+            <dd class="col-sm-10">@project.CreatedAtUtc</dd>
+            <dt class="col-sm-2">UpdatedAtUtc</dt>
+            <dd class="col-sm-10">@project.UpdatedAtUtc</dd>
+            <dt class="col-sm-2">NextActionSummary</dt>
+            <dd class="col-sm-10">@project.NextActionSummary</dd>
+            <dt class="col-sm-2">BlockedReason</dt>
+            <dd class="col-sm-10">@project.BlockedReason</dd>
             <dt class="col-sm-2">Notes</dt>
             <dd class="col-sm-10">@project.Notes</dd>
             <dt class="col-sm-2">Effort</dt>
             <dd class="col-sm-10">@project.Effort</dd>
-            <dt class="col-sm-2">EstimatedCost</dt>
-            <dd class="col-sm-10">@project.EstimatedCost</dd>
+            <dt class="col-sm-2">CostLevel</dt>
+            <dd class="col-sm-10">@project.CostLevel</dd>
+            <dt class="col-sm-2">IsArchived</dt>
+            <dd class="col-sm-10">@project.IsArchived</dd>
         </dl>
         <div>
             <a href="@($"/projects/edit?id={project.Id}")">Edit</a> |
@@ -54,7 +62,7 @@
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
-        project = await context.Project.FirstOrDefaultAsync(m => m.Id == Id);
+        project = await context.Projects.FirstOrDefaultAsync(m => m.Id == Id);
 
         if (project is null)
         {

@@ -13,17 +13,15 @@
     <a href="projects/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Project">
+<QuickGrid Class="table" Items="context.Projects">
     <PropertyColumn Property="project => project.Title" />
-    <PropertyColumn Property="project => project.Description" />
-    <PropertyColumn Property="project => project.Category" />
     <PropertyColumn Property="project => project.Status" />
     <PropertyColumn Property="project => project.Priority" />
-    <PropertyColumn Property="project => project.CreatedDate" />
-    <PropertyColumn Property="project => project.UpdatedDate" />
-    <PropertyColumn Property="project => project.Notes" />
+    <PropertyColumn Property="project => project.OriginationDate" />
+    <PropertyColumn Property="project => project.CreatedAtUtc" />
+    <PropertyColumn Property="project => project.UpdatedAtUtc" />
     <PropertyColumn Property="project => project.Effort" />
-    <PropertyColumn Property="project => project.EstimatedCost" />
+    <PropertyColumn Property="project => project.CostLevel" />
 
     <TemplateColumn Context="project">
         <a href="@($"projects/edit?id={project.Id}")">Edit</a> |
